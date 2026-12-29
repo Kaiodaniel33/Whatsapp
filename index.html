@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Iniciando atendimento no WhatsApp...</title>
   <style>
-    /* Reset CSS corrigido (antes estava com "-" no lugar de "*") */
+    /* Reset CSS */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -137,7 +137,8 @@
       Se o WhatsApp não abrir automaticamente, toque no botão abaixo:
     </p>
     
-    <a id="btn-wpp" class="btn-whatsapp" href="#" rel="noopener noreferrer">
+    <!-- Link direto de fallback já preenchido no HTML -->
+    <a id="btn-wpp" class="btn-whatsapp" href="https://wa.me/5544999873651?text=Ol%C3%A1%2C%20vim%20pelo%20an%C3%BAncio%20e%20quero%20fazer%20um%20site%20para%20o%20meu%20neg%C3%B3cio." rel="noopener noreferrer">
       Abrir WhatsApp Agora
     </a>
 
@@ -149,12 +150,14 @@
     const numeroWhatsApp = "5544999873651";
     const mensagemPadrao = "Olá, vim pelo anúncio e quero fazer um site para o meu negócio.";
 
-    // Link oficial compatível com Meta Ads (api.whatsapp.com)
-    const linkWhatsApp = `https://api.whatsapp.com/send?phone=${numeroWhatsApp}&text=${encodeURIComponent(mensagemPadrao)}`;
+    // Link curto oficial wa.me (evita erro 4xx em navegadores e webviews do Instagram/Facebook)
+    const linkWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagemPadrao)}`;
 
     // Atualiza o link do botão automaticamente
     const btnWpp = document.getElementById("btn-wpp");
-    btnWpp.href = linkWhatsApp;
+    if (btnWpp) {
+      btnWpp.href = linkWhatsApp;
+    }
 
     // Contador regressivo e redirecionamento automático
     let segundos = 2;
@@ -163,7 +166,7 @@
     const intervalo = setInterval(() => {
       segundos--;
       if (segundos > 0) {
-        contadorEl.textContent = segundos;
+        if (contadorEl) contadorEl.textContent = segundos;
       } else {
         clearInterval(intervalo);
         window.location.href = linkWhatsApp;

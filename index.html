@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Falar no WhatsApp</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      text-align: center;
+    }
+    .card {
+      background-color: #1e293b;
+      padding: 36px 24px;
+      border-radius: 16px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+    h1 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+    p {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+    .btn-whatsapp {
+      display: inline-block;
+      width: 100%;
+      background-color: #25D366;
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 1.05rem;
+      text-decoration: none;
+      padding: 16px 20px;
+      border-radius: 10px;
+      transition: background-color 0.2s ease;
+    }
+    .btn-whatsapp:hover {
+      background-color: #1ebe5d;
+    }
+    .aviso {
+      margin-top: 16px;
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Iniciando conversa...</h1>
+    <p>Se o seu WhatsApp não abrir automaticamente em alguns segundos, toque no botão verde abaixo:</p>
+    
+    <a id="btn-wpp" class="btn-whatsapp" href="https://wa.me.">
+      Abrir WhatsApp Agora
+    </a>
+
+    <div class="aviso">Atendimento rápido e direto</div>
+  </div>
+
+  <script>
+    const linkWhatsApp = "https://wa.me.";
+    
+    // Tenta redirecionar automaticamente após 1 segundo
+    setTimeout(function() {
+      window.location.href = linkWhatsApp;
+    }, 1000);
+  </script>
+
+</body>
+</html>
